@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotoStore - Loja de Motos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <style>
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), 
+                              url('https://images.unsplash.com/photo-1558981359-9d5c2c9e5b2c?ixlib=rb-4.0.3&auto=format&fit=crop&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-white">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 bg-black/90 backdrop-blur-md z-50 border-b border-zinc-800">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <i class="fa-solid fa-motorcycle text-3xl text-red-600"></i>
+        <h1 class="text-2xl font-bold">Moto<span class="text-red-600">Store</span></h1>
+      </div>
+      
+      <nav class="hidden md:flex gap-8">
+        <a href="#" class="hover:text-red-500 transition">Início</a>
+        <a href="#motos" class="hover:text-red-500 transition">Motos</a>
+        <a href="#" class="hover:text-red-500 transition">Acessórios</a>
+        <a href="#" class="hover:text-red-500 transition">Promoções</a>
+        <a href="#" class="hover:text-red-500 transition">Contato</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <button id="cart-btn" class="relative flex items-center gap-2 hover:text-red-500 transition">
+          <i class="fa-solid fa-shopping-cart text-xl"></i>
+          <span id="cart-count" class="absolute -top-2 -right-2 bg-red-600 text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span>
+        </button>
+        <button class="bg-red-600 hover:bg-red-700 px-6 py-2 rounded-lg font-medium transition">
+          Entrar
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero-bg h-screen flex items-center">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <h2 class="text-5xl md:text-7xl font-bold mb-4">PAIXÃO SOBRE DUAS RODAS</h2>
+      <p class="text-xl mb-8 text-zinc-300">Encontre a moto dos seus sonhos</p>
+      <a href="#motos" class="inline-block bg-red-600 hover:bg-red-700 px-10 py-4 rounded-xl text-lg font-semibold transition">
+        Ver Motos
+      </a>
+    </div>
+  </section>
+
+  <!-- PRODUTOS -->
+  <section id="motos" class="max-w-7xl mx-auto px-6 py-12">
+    <h2 class="text-3xl font-bold mb-8">Nossas Motos</h2>
+    <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <!-- JS vai preencher aqui -->
+    </div>
+  </section>
+
+  <script>
+    const motos = [
+      { id: 1, nome: "Honda CB 500F", preco: 28990, imagem: "https://images.unsplash.com/photo-1568772585403-1c2c6f8f3a3f", categoria: "Naked" },
+      { id: 2, nome: "Yamaha MT-07", preco: 45990, imagem: "https://images.unsplash.com/photo-1558981806-1e2c6b8c0c0b", categoria: "Naked" },
+      { id: 3, nome: "Kawasaki Ninja 650", preco: 52990, imagem: "https://images.unsplash.com/photo-1591637333184-19aa84b3e01f", categoria: "Sport" },
+      { id: 4, nome: "BMW R 1250 GS", preco: 89990, imagem: "https://images.unsplash.com/photo-1558981359-9d5c2c9e5b2c", categoria: "Adventure" }
+    ];
+
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      grid.innerHTML = motos.map(moto => `
+        <div class="bg-zinc-900 rounded-2xl overflow-hidden card-hover">
+          <img src="${moto.imagem}" class="w-full h-52 object-cover">
+          <div class="p-5">
+            <h3 class="font-bold text-xl">${moto.nome}</h3>
+            <p class="text-zinc-400">${moto.categoria}</p>
+            <div class="mt-4 flex justify-between items-end">
+              <span class="text-2xl font-bold text-red-500">R$ ${moto.preco.toLocaleString('pt-BR')}</span>
+              <button onclick="alert('Adicionado: ${moto.nome}')" 
+                      class="bg-red-600 px-5 py-2 rounded-xl hover:bg-red-700">
+                Comprar
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.onload = renderProducts;
+  </script>
+</body>
+</html>
